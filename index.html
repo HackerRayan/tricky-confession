@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    #questionContainer {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    #gifContainer img {
+      width: 200px;
+      border-radius: 10px;
+    }
+
+    #questionText {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      margin: 20px 0;
+    }
+
+    .button-container {
+      margin-top: 30px;
+      position: relative;
+      height: 200px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: absolute;
+      transition: 0.2s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff7aa2;
+      color: white;
+      left: 100px;
+      top: 20px;
+      cursor: pointer;
+    }
+
+    #noBtn {
+      background-color: #fdb5c5;
+      color: white;
+      left: 250px;
+      top: 100px;
+      cursor: pointer;
+    }
+
+    #heartLoader {
+      display: none;
+      margin-top: 40px;
+      font-size: 24px;
+      color: red;
+    }
+
+    #resultContainer {
+      display: none;
+      margin-top: 40px;
+    }
+
+    #resultContainer img {
+      width: 250px;
+      border-radius: 10px;
+    }
+
+    #loveMessage {
+      font-size: 28px;
+      color: #d63384;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    #backBtn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #d63384;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="questionContainer">
+    <div id="gifContainer">
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExanRsdm42bndubHk4cmM0OWJ1eDZiNWl0anZ1bzdlN3B3bzd5bDFiZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XDWiFh2My6p2TQPsI9/giphy.gif">
+    </div>
+    <div id="questionText">Do you love me?</div>
+
+    <div class="button-container">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div id="heartLoader">❤️ Loading...</div>
+
+    <div id="resultContainer">
+      <button id="backBtn">←</button>
+      <div id="loveMessage">I love you too 😍!</div>
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2hheHJpOXZpYjV3cGJhaWFhYXVod2U2Znc1a3l4bGFka3RhZ3hoZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/s6fnVyWTfM2nUKuMVY/giphy.gif" alt="Love Hug Gif">
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const heartLoader = document.getElementById("heartLoader");
+    const resultContainer = document.getElementById("resultContainer");
+    const gifContainer = document.getElementById("gifContainer");
+    const questionText = document.getElementById("questionText");
+    const backBtn = document.getElementById("backBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const container = document.querySelector(".button-container");
+      const containerWidth = container.offsetWidth - noBtn.offsetWidth;
+      const containerHeight = container.offsetHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * containerWidth);
+      const randomY = Math.floor(Math.random() * containerHeight);
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      gifContainer.style.display = "none";
+      questionText.style.display = "none";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      heartLoader.style.display = "block";
+
+      setTimeout(() => {
+        heartLoader.style.display = "none";
+        resultContainer.style.display = "block";
+      }, 2500);
+    });
+
+    backBtn.addEventListener("click", () => {
+      location.reload();
+    });
+  </script>
+
+</body>
+</html>
